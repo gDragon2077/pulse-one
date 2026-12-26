@@ -1,0 +1,57 @@
+name: Pulse One CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualification:
+    name: Qualification (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.101.0 --profile minimal --component rustfmt --component clippy
+
+      - name: Toolchain information
+        run: rustc --version --verbose
+
+      - name: Formatting
+        run: cargo fmt --all --check
+
+      - name: Workspace check
+        run: cargo check --workspace --locked
+
+      - name: Unit and documentation tests
+        run: cargo test --workspace --locked
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Release build
+        run: cargo build --workspace --release --locked
+
+      - name: Endpoint smoke test
+        run: cargo run --release --locked -p pulse-endpoint
+
+      - name: Server smoke test
+        run: cargo run --release --locked -p pulse-server

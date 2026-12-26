@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/pulse-protocol",
+    "crates/pulse-collectors",
+    "crates/pulse-endpoint",
+    "crates/pulse-server", "crates/pulse-crypto",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/gDragon2077/pulse-one"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

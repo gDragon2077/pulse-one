@@ -1,0 +1,13 @@
+[package]
+name = "pulse-endpoint"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pulse-protocol = { path = "../pulse-protocol" }
+pulse-collectors = { path = "../pulse-collectors" }
