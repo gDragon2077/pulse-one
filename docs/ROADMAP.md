@@ -2,7 +2,7 @@
 
 | Milestone | Scope | Status |
 |---|---|---|
-| M00 | Foundation and secure architecture | In progress |
+| M00 | Foundation and secure architecture | Complete |
 | M01 | Protocol and configuration contracts | Planned |
 | M02 | Cryptographic core and identity management | Planned |
 | M03 | Secure transport and device pairing | Planned |
